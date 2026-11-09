@@ -3,12 +3,14 @@ import {atomWithSuspenseQuery} from 'jotai-tanstack-query';
 
 import {
   fetchSuperRegionsIndex,
+  fetchSuperRegionCogDates,
   fetchSubRegionsIndex,
   fetchSubRegionsHierarchy,
   fetchSubRegionCollectionsIndex,
 } from '@src/util/fetch/regions';
 import {
   ISuperRegionIndex,
+  ISuperRegionDates,
   ISubRegionIndex,
   ISubRegionCollectionIndex,
   ISubRegionHierarchy,
@@ -26,6 +28,17 @@ export const superRegionsIndexQueryAtom = atomWithSuspenseQuery<ISuperRegionInde
   }
 );
 superRegionsIndexQueryAtom.debugLabel = 'superRegionsIndexQueryAtom';
+
+
+export const SERVERSTATE_KEY_SUPERREGION_DATES = 'superRegionDates';
+export const superRegionCogDatesQueryAtom = atomWithSuspenseQuery<ISuperRegionDates>(
+  (get: Getter) => {
+    return {
+      queryKey: [SERVERSTATE_KEY_SUPERREGION_DATES, get(selectedSuperRegionIdAtom)],
+      queryFn: async ({queryKey: [, superRegionId]}) => await fetchSuperRegionCogDates(superRegionId as string),
+    }
+  }
+);
 
 
 export const SERVERSTATE_KEY_SUBREGION_COLLECTIONS_INDEX = 'subRegionsCollectionsIndex';

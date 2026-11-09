@@ -60,6 +60,9 @@ const Tile: React.FC<ITileProps> = (props) => {
       <SlippyMap
         selectedSatelliteVariableId={selectedSatelliteVariableId}
         selectedSatelliteVariable={selectedSatelliteVariable}
+        selectedRegion={selectedRegion}
+        mapSubType={selectedTileSubType}
+        mapTileIdentifier={tileIdentifier}
       />
     );
   } else {

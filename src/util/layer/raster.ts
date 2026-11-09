@@ -4,10 +4,16 @@ import GeoTIFF from 'ol/source/GeoTIFF';
 
 import _memoize from 'lodash/memoize';
 
-import {sspDataUrl} from '@src/constants/dataServer';
+import {historicSspDataUrl, sspDataUrl} from '@src/constants/dataServer';
 import {colorStyleFromVariableObject, IStyleVariables} from '@src/util/colormap';
 import {IRichSuperRegionVariable} from '@src/types/query/variables';
+import { ITileIdentifier, TileSubType } from '@src/types/layout';
 
+import { getDefaultStore } from 'jotai';
+import { selectedMapDateAtomFamily } from '@src/state/client/selectedMapDate';
+import { formatDateYMD } from '../date';
+
+const store = getDefaultStore();
 
 const geoTiffSourceDefaults = {
   // DO NOT smooth edges of pixels:
@@ -20,9 +26,13 @@ const styleVariables: IStyleVariables = {
 }
 
 
-const sourceFromVariableObject = (varObj: IRichSuperRegionVariable): GeoTIFF => {
+const sourceFromVariableObject = (varObj: IRichSuperRegionVariable, currentDate?: Date | undefined): GeoTIFF => {
   const cogPath = varObj.geotiffRelativePath;
   const url = `${sspDataUrl}/${cogPath}`;
+  if (currentDate) {
+    const dateStr = formatDateYMD(currentDate);
+    console.log(`The URL for this date would be ${historicSspDataUrl}/${dateStr}/${cogPath}`);
+  }
   return new GeoTIFF({
     ...geoTiffSourceDefaults,
     sources: [
@@ -64,8 +74,8 @@ export const toggleNotProcessedLayer = (
 ): void => {
   const layer = notProcessedLayer(mapId);
 
-  const newSource = sourceFromVariableObject(notProcessedVariableObject);
-  const newColorStyle = colorStyleFromVariableObject(notProcessedVariableObject);
+  const newSource = sourceFromVariableObject(notProcessedVariableObject, undefined);
+  const newColorStyle = colorStyleFromVariableObject(notProcessedVariableObject, false);
 
   layer.setVisible(notProcessedLayerEnabled);
   layer.setSource(newSource);
@@ -91,13 +101,18 @@ export const rasterLayer = _memoize((mapId: string): TileLayer => (
 
 export const changeRasterVariable = (
   mapId: string,
+  mapTileIdentifier: ITileIdentifier,
+  mapSubType: TileSubType,
   rasterVariableObject: IRichSuperRegionVariable,
   openLayersMap: PluggableMap,
 ): void => {
   const layer = rasterLayer(mapId);
+  const currentDate = store.get(selectedMapDateAtomFamily(mapTileIdentifier));
 
-  const newSource = sourceFromVariableObject(rasterVariableObject);
-  const newColorStyle = colorStyleFromVariableObject(rasterVariableObject);
+  console.log(`Changing variable to ${rasterVariableObject}, current selected date is ${currentDate}`);
+
+  const newSource = sourceFromVariableObject(rasterVariableObject, currentDate);
+  const newColorStyle = colorStyleFromVariableObject(rasterVariableObject, mapSubType === 'interactive');
 
   layer.setSource(newSource);
   layer.setStyle({color: newColorStyle});

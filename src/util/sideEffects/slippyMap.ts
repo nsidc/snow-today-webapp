@@ -8,7 +8,7 @@ import Overlay from 'ol/Overlay';
 import View from 'ol/View'
 import BaseLayer from 'ol/layer/Base';
 import {
-  FullScreen,
+  // FullScreen,
   ScaleLine,
   defaults as defaultControls
 } from 'ol/control';
@@ -44,6 +44,7 @@ import {
 } from '@src/util/layer/swe';
 import {regionShapeLayer, showRegionShape} from '@src/util/layer/regionShape';
 import {showBasemapLayer} from '@src/util/layer/switch';
+import { ITileIdentifier, TileSubType } from '@src/types/layout';
 
 const sharedView = new View({
   projection: 'EPSG:3857',
@@ -58,6 +59,7 @@ const sharedView = new View({
 export const useSlippyMapInit = (
   slippyMapUid: string,
   slippyMapHtmlElement: RefObject<HTMLDivElement>,
+  mapSubType: TileSubType,
   overlayElement: RefObject<HTMLDivElement>,
   clickHandler: (event: MapBrowserEvent<MouseEvent>) => void,
   selectHandler: (event: SelectEvent) => void,
@@ -70,21 +72,26 @@ export const useSlippyMapInit = (
       element: overlayElement.current!,
     });
 
+    const layers = [
+      basemapLayerGroup(slippyMapUid),
+      rasterLayer(slippyMapUid),
+      notProcessedLayer(slippyMapUid),
+      regionShapeLayer(slippyMapUid),
+    ]
+
+    if (mapSubType === 'tile') {
+      layers.push(swePointsLayer(slippyMapUid));
+    }
+
     const initialOpenLayersMap = new OpenLayersMap({
       target: slippyMapHtmlElement.current || undefined,
-      layers: [
-        basemapLayerGroup(slippyMapUid),
-        rasterLayer(slippyMapUid),
-        notProcessedLayer(slippyMapUid),
-        regionShapeLayer(slippyMapUid),
-        swePointsLayer(slippyMapUid),
-      ],
+      layers: layers,
       overlays: [featureInfoOverlay],
       view: sharedView,
       pixelRatio: 1,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       controls: defaultControls().extend([
-        new FullScreen(),
+        // new FullScreen(),
         new ScaleLine(),
       ]),
     });
@@ -227,6 +234,8 @@ export const useSelectedRegionShape = (
 
 export const useSelectedRasterVariable = (
   slippyMapUid: string,
+  mapTileIdentifier: ITileIdentifier,
+  mapSubType: TileSubType,
   selectedSatelliteVariableObject: IRichSuperRegionVariable,
   openLayersMap: OptionalOpenLayersMap,
 ): void => {
@@ -235,7 +244,7 @@ export const useSelectedRasterVariable = (
       return;
     }
 
-    changeRasterVariable(slippyMapUid, selectedSatelliteVariableObject, openLayersMap);
+    changeRasterVariable(slippyMapUid, mapTileIdentifier, mapSubType, selectedSatelliteVariableObject, openLayersMap);
   }, [slippyMapUid, selectedSatelliteVariableObject, openLayersMap]);
 }
 

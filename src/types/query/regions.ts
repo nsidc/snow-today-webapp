@@ -62,6 +62,7 @@ export interface ISuperRegionVariable {
   waterYearStartDate: string;
   historicWaterYearRange: [number, number];
   historicSource: string;
+  historicDataValueRange: [number, number];
 
   geotiffRelativePath: string;
   legendRelativePath: string;
@@ -83,6 +84,10 @@ export interface ISuperRegion {
 }
 export interface ISuperRegionIndex {
   [regionId: string]: ISuperRegion;
+}
+
+export interface ISuperRegionDates {
+  dates: string[];
 }
 
 /************

@@ -69,12 +69,13 @@ export const colorStopsFromVariableObject = (
   return colorStops;
 }
 
-export const colorStyleFromVariableObject = (varObj: IRichSuperRegionVariable): ColorStyle => {
+export const colorStyleFromVariableObject = (varObj: IRichSuperRegionVariable, interactive: Boolean): ColorStyle => {
   // Calculate color stops, nodata value, and new color style
   const colormap = varObj.colormap.colors;
   // NOTE: "dataValueRange" is somewhat unclear IMO. It's the value range of
   // the _colormap_. The data can exceed that range.
-  const [minVal, maxVal] = varObj.dataValueRange;
+  const [minVal, maxVal] = interactive ? varObj.historicDataValueRange : varObj.dataValueRange;
+  console.log(`${varObj.longName} - Interactive? ${interactive}.  Min/Max: ${minVal}/${maxVal}`);
   const noDataValue = varObj.noDataValue;
   const transparentZero = varObj.transparentZero;
 
