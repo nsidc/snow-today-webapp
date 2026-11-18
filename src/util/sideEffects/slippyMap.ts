@@ -34,6 +34,7 @@ import {basemapLayerGroup} from '@src/util/layer/basemaps';
 import {
   rasterLayer,
   changeRasterVariable,
+  changeRasterDate,
   notProcessedLayer,
   toggleNotProcessedLayer,
 } from '@src/util/layer/raster';
@@ -246,6 +247,21 @@ export const useSelectedRasterVariable = (
 
     changeRasterVariable(slippyMapUid, mapTileIdentifier, mapSubType, selectedSatelliteVariableObject, openLayersMap);
   }, [slippyMapUid, selectedSatelliteVariableObject, openLayersMap]);
+}
+
+export const useSelectedRasterDate = (
+  slippyMapUid: string,
+  mapTileIdentifier: ITileIdentifier,
+  selectedMapDate: Date | undefined,
+  openLayersMap: OptionalOpenLayersMap,
+): void => {
+  useEffect(() => {
+    if (openLayersMap === undefined) {
+      return;
+    }
+
+    void changeRasterDate(slippyMapUid, mapTileIdentifier, selectedMapDate, openLayersMap);
+  }, [slippyMapUid, selectedMapDate, openLayersMap]);
 }
 
 export const useRasterOpacity = (

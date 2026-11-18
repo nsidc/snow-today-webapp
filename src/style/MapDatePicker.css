@@ -4,3 +4,7 @@
   gap: 0.5rem;
   margin-left: 20px;
 }
+
+.react-calendar__month-view__days__day--weekend {
+  color: inherit;
+}

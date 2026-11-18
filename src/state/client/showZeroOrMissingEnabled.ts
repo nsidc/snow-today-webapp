@@ -1,5 +1,5 @@
 import {atom} from 'jotai';
 
 
-export const showZeroOrMissingEnabledAtom = atom<boolean>(true);
+export const showZeroOrMissingEnabledAtom = atom<boolean>(false);
 showZeroOrMissingEnabledAtom.debugLabel = 'showZeroOrMissingEnabledAtom';

@@ -25,6 +25,9 @@ export const regionsIndexUrl = `${regionsUrl}/root.json`;
 export const sspVariablesIndexUrl = `${sspDataUrl}/variables.json`;
 export const sspLegendsUrl = `${sspDataUrl}/legends`;
 
+export const historicSspDataUrl = `${dataServerUrl}/historic/snow-surface-properties`;
+export const historicLegendsUrl = `${historicSspDataUrl}/legends`;
+
 export const sweVariablesIndexUrl = `${sweDataUrl}/variables.json`;
 export const sweLegendsUrl = `${sweDataUrl}/regions/legends`;
 export const swePointsUrl = `${sweDataUrl}/points/swe.json`;

@@ -12,6 +12,7 @@ import { ITileIdentifier, TileSubType } from '@src/types/layout';
 import { getDefaultStore } from 'jotai';
 import { selectedMapDateAtomFamily } from '@src/state/client/selectedMapDate';
 import { formatDateYMD } from '../date';
+import { selectedSatelliteVariableAtomFamily } from '@src/state/client/derived/selectedSatelliteVariable';
 
 const store = getDefaultStore();
 
@@ -26,13 +27,14 @@ const styleVariables: IStyleVariables = {
 }
 
 
-const sourceFromVariableObject = (varObj: IRichSuperRegionVariable, currentDate?: Date | undefined): GeoTIFF => {
+const sourceFromVariableObject = (varObj: IRichSuperRegionVariable, currentDate?: Date): GeoTIFF => {
   const cogPath = varObj.geotiffRelativePath;
-  const url = `${sspDataUrl}/${cogPath}`;
-  if (currentDate) {
+  let url = `${sspDataUrl}/${cogPath}`;
+  if (varObj.historicDataValueRange && currentDate) {
     const dateStr = formatDateYMD(currentDate);
-    console.log(`The URL for this date would be ${historicSspDataUrl}/${dateStr}/${cogPath}`);
+    url = `${historicSspDataUrl}/${dateStr}/${cogPath}`;
   }
+
   return new GeoTIFF({
     ...geoTiffSourceDefaults,
     sources: [
@@ -108,12 +110,39 @@ export const changeRasterVariable = (
 ): void => {
   const layer = rasterLayer(mapId);
   const currentDate = store.get(selectedMapDateAtomFamily(mapTileIdentifier));
-
-  console.log(`Changing variable to ${rasterVariableObject}, current selected date is ${currentDate}`);
-
   const newSource = sourceFromVariableObject(rasterVariableObject, currentDate);
   const newColorStyle = colorStyleFromVariableObject(rasterVariableObject, mapSubType === 'interactive');
 
   layer.setSource(newSource);
   layer.setStyle({color: newColorStyle});
+}
+
+
+export const changeRasterDate = async (
+  mapId: string,
+  mapTileIdentifier: ITileIdentifier,
+  newDate: Date | undefined,
+  openLayersMap: PluggableMap,
+): Promise<void> => {
+  try {
+    const layer = rasterLayer(mapId);
+    const currentVariable = await store.get(selectedSatelliteVariableAtomFamily(mapTileIdentifier));
+
+    if (currentVariable === undefined) {
+      return;
+    }
+
+    const newSource = sourceFromVariableObject(currentVariable, newDate);
+    layer.setSource(newSource);
+  } catch (error: unknown) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      return;
+    }
+
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(
+      `[changeRasterDate] could not update raster for ${mapTileIdentifier.row}, ${mapTileIdentifier.col} (${formatDateYMD(newDate, true)}): ${message}`,
+      error,
+    );
+  }
 }

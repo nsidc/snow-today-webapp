@@ -44,7 +44,7 @@ const ControlPanel: React.FC<IControlPanelProps> = (props) => {
 
       {props.layoutType === PanelType.MAP && (
         <Suspense fallback={<div>Loading...</div>}>
-          <div>
+          <div className="InteractiveMapSelectors">
             <InteractiveMapSatelliteVariableSelector />
             <InteractiveMapDatePicker />
           </div>

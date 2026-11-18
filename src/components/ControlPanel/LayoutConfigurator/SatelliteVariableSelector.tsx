@@ -35,7 +35,7 @@ const VariableSelector: React.FC<ITileIdentifier> = (props) => {
     .filter(([variableId]) => !(variableId === '77' && selectedTileType === 'plot'))
     .map(([variableId, params]) => (
       <option key={variableId} value={variableId}>
-        {`${params[longNameParam]} (${params.sensor}/${params.platform}/${params.algorithm})`}
+        {`${params[longNameParam]} (${params.algorithm})`}
       </option>
     ))
   );

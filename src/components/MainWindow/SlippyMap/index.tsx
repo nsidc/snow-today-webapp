@@ -46,6 +46,7 @@ import {
   useSelectedFeature,
   useSelectedRegionShape,
   useSelectedRasterVariable,
+  useSelectedRasterDate,
   useSelectedSweVariable,
   useShowZeroOrMissingToggle,
 } from '@src/util/sideEffects/slippyMap';
@@ -58,6 +59,7 @@ import { IGenericRegion } from '@src/types/query/regions';
 interface ISlippyMapProps {
   selectedSatelliteVariableId: string;
   selectedSatelliteVariable: IRichSuperRegionVariable;
+  selectedMapDate: Date | undefined;
   selectedRegion: IGenericRegion;
   mapSubType: TileSubType;
   mapTileIdentifier: ITileIdentifier;
@@ -164,6 +166,12 @@ const SlippyMap: React.FC<ISlippyMapProps> = (props) => {
     props.mapTileIdentifier,
     props.mapSubType,
     props.selectedSatelliteVariable,
+    openLayersMap,
+  );
+  useSelectedRasterDate(
+    slippyMapUid,
+    props.mapTileIdentifier,
+    props.selectedMapDate,
     openLayersMap,
   );
   useRasterOpacity(

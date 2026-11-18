@@ -40,12 +40,13 @@ export const InteractiveMapDatePicker: React.FC = () => {
     return validDateSet.has(`${year}-${month}-${day}`);
   };
 
-  const handleDateChange = (value: any) => {
-    const targetDate = Array.isArray(value) ? value[0] : value;
+  type DatePickerPart = Date | null;
+  type DatePickerValue = DatePickerPart | [DatePickerPart, DatePickerPart];
 
-    const isValidDateInstance = targetDate instanceof Date && !isNaN(targetDate.getTime());
+  const handleDateChange = (value: DatePickerValue) => {
+    const targetDate: DatePickerPart = value instanceof Date ? value : Array.isArray(value) ? value[0] : null;
 
-    if (isValidDateInstance) {
+    if (targetDate && !isNaN(targetDate.getTime())) {
       const year = targetDate?.getFullYear();
       const month = String(targetDate?.getMonth() + 1).padStart(2, '0');
       const day = String(targetDate?.getDate()).padStart(2, '0');
