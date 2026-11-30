@@ -1,6 +1,5 @@
 const usgsBasemapNames = [
   'USGSTopo',
-  'USGSImageryTopo',
   'USGSImageryOnly',
   'USGSShadedReliefOnly',
   'USGSHydroCached',

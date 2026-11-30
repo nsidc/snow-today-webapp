@@ -1,3 +1,9 @@
+# Unreleased
+
+* Removed the _USGS Topographic + Imagery_ basemap: USGS retired the
+  `USGSImageryTopo` service, so it only returned 404 tiles.  The default
+  basemap is now _USGS Imagery_.
+
 # v0.20.1 (2026-09-29)
 
 * Fixed a bug with the plot labels, where it was showing km^2

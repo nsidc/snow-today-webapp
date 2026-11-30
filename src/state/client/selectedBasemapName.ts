@@ -3,5 +3,5 @@ import {atom} from 'jotai';
 import {BasemapTitle} from '@src/util/layer/basemaps';
 
 // TODO: Something about this magic string
-export const selectedBasemapNameAtom = atom<BasemapTitle>('USGS Topographic + Imagery');
+export const selectedBasemapNameAtom = atom<BasemapTitle>('USGS Imagery');
 selectedBasemapNameAtom.debugLabel = 'selectedBasemapNameAtom';
