@@ -9,7 +9,9 @@ import ShowZeroOrMissingToggle from './ShowZeroOrMissingToggle';
 import RegionSelector from './RegionSelector';
 import RasterOpacitySlider from './RasterOpacitySlider';
 import SweSelector from './SweSelector';
+import InteractiveMapSatelliteVariableSelector from './InteractiveMapSatelliteVariableSelector';
 import InteractivePlotSatelliteVariableSelector from './InteractivePlotSatelliteVariableSelector';
+import InteractiveMapDatePicker from './InteractiveMapDatePicker';
 
 export enum PanelType {
   TILED = 'tiled',
@@ -32,12 +34,21 @@ const ControlPanel: React.FC<IControlPanelProps> = (props) => {
       {isMap && (
         <>
           <BasemapSelector />
-          <SweSelector />
+          {props.layoutType === PanelType.TILED && <SweSelector />}
 
           <NotProcessedLayerToggle />
-          <ShowZeroOrMissingToggle />
+          {props.layoutType === PanelType.TILED && <ShowZeroOrMissingToggle />}
           <RasterOpacitySlider />
         </>
+      )}
+
+      {props.layoutType === PanelType.MAP && (
+        <Suspense fallback={<div>Loading...</div>}>
+          <div className="InteractiveMapSelectors">
+            <InteractiveMapSatelliteVariableSelector />
+            <InteractiveMapDatePicker />
+          </div>
+        </Suspense>
       )}
 
       {props.layoutType === PanelType.PLOT && (
@@ -46,7 +57,9 @@ const ControlPanel: React.FC<IControlPanelProps> = (props) => {
         </Suspense>
       )}
 
-      <RefreshPageButton />
+      {props.layoutType === PanelType.TILED && (
+        <RefreshPageButton />
+      )}
 
     </div>
   );

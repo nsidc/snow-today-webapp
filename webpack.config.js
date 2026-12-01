@@ -86,6 +86,9 @@ const config = {
   stats: {
     errorDetails: true,
   },
+  watchOptions: {
+    ignored: ['**/node_modules/**', '**/.git/**'],
+  }
 };
 
 module.exports = () => {

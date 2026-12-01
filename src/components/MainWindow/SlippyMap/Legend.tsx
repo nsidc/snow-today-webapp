@@ -1,19 +1,23 @@
 import React from 'react';
 import {useAtomValue} from 'jotai';
 
-import {sspDataUrl, sweLegendsUrl} from '@src/constants/dataServer';
+import {historicSspDataUrl, sspDataUrl, sweLegendsUrl} from '@src/constants/dataServer';
 import {selectedSweVariableIdAtom} from '@src/state/client/selectedSweVariableId';
 import {IRichSuperRegionVariable} from '@src/types/query/variables';
+import { TileSubType } from '@src/types/layout';
 
 
 interface ISlippyMapLegendProps {
   selectedSatelliteVariable: IRichSuperRegionVariable;
+  mapSubType: TileSubType;
 }
 
 const SlippyMapLegend: React.FC<ISlippyMapLegendProps> = (props) => {
   const selectedSweVariableId = useAtomValue(selectedSweVariableIdAtom);
 
-  const legendUrls = [`${sspDataUrl}/${props.selectedSatelliteVariable.legendRelativePath}`];
+  const legendRoot = props.mapSubType === 'interactive' ? historicSspDataUrl : sspDataUrl;
+
+  const legendUrls = [`${legendRoot}/${props.selectedSatelliteVariable.legendRelativePath}`];
   // TODO: Separate SWE and SSP legends into own components?
   // TODO: Get SWE from separate super-region files. We currently are asking
   //       SWE to be sent with super-region IDs matching snow surface

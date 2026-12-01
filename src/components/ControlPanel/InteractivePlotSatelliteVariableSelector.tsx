@@ -30,7 +30,7 @@ const InteractivePlotSatelliteVariableSelector: React.FC = () => {
       .filter(([variableId]) => !(variableId === '77'))
       .map(([variableId, params]) => (
         <option key={variableId} value={variableId}>
-          {`${params[longNameParam]} (${params.sensor}/${params.platform}/${params.algorithm})`}
+          {`${params[longNameParam]} (${params.algorithm})`}
         </option>
       ))
   );
