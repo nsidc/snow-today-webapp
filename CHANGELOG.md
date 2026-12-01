@@ -12,6 +12,10 @@
   in the documentation.
 * The ability to see SWE stations with missing/zero values is turned
   off by default
+* Add Interactive Map tab, allowing the user to access historic COG
+  images for comparison.
+* Removed the USGS Topographic + Imagery basemap, which has been
+  retired from the USGS service.  USGS Imagery is now the default.
 
 # v0.20.1 (2026-09-29)
 
