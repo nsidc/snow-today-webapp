@@ -16,7 +16,7 @@ import {
 // because those aren't necessarily unique)
 export type BasemapTitle =
   | "USGS Topographic"
-  | "USGS Topographic + Imagery"
+  // | "USGS Topographic + Imagery"
   | "USGS Imagery"
   | "USGS Shaded Relief"
   | "USGS Hydro Cached"
@@ -51,14 +51,14 @@ const basemapsInfo: IBasemapAttrs[] = [
     },
     visible: false,
   },
-  {
-    title: 'USGS Topographic + Imagery',
-    sourceInfo: {
-      id: 'USGSImageryTopo',
-      fn: getUsgsBasemapSource,
-    },
-    visible: false,
-  },
+  // {
+  //   title: 'USGS Topographic + Imagery',
+  //   sourceInfo: {
+  //     id: 'USGSImageryTopo',
+  //     fn: getUsgsBasemapSource,
+  //   },
+  //   visible: false,
+  // },
   {
     title: 'USGS Imagery',
     sourceInfo: {

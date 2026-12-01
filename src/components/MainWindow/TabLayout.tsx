@@ -10,6 +10,19 @@ const TAB_LABELS = ['Snow Report', 'Interactive Plots', 'Interactive Map'] as co
 
 const TabLayout: React.FC = () => {
     const [activeTab, setActiveTab] = useState<number>(0);
+    const [visitedTabs, setVisitedTabs] = useState<Set<number>>(() => new Set([0]));
+
+    const handleTabClick = (index: number) => {
+        setActiveTab(index);
+        setVisitedTabs((prev) => {
+            if (prev.has(index)) {
+                return prev;
+            }
+            const next = new Set(prev);
+            next.add(index);
+            return next;
+        });
+    };
     
     return (
         <div className="container-fluid p-0">
@@ -24,7 +37,7 @@ const TabLayout: React.FC = () => {
                                 id={`main-tab-${index}`}
                                 aria-selected={isActive}
                                 aria-controls={`main-tab-panel-${index}`}
-                                onClick={() => setActiveTab(index)}
+                                onClick={() => handleTabClick(index)}
                                 className={`nav-link ${isActive ? 'active fw-bold' : ''}`}
                             >
                                 {label}
@@ -36,20 +49,31 @@ const TabLayout: React.FC = () => {
 
             <div className="tab-content">
                 <div role="tabpanel" id="main-tab-panel-0" aria-labelledby="main-tab-0" hidden={activeTab !== 0}>
-                    <ControlPanel layoutType={PanelType.TILED} />
-                    <TileLayout />
+                    {visitedTabs.has(0) && (
+                        <>
+                            <ControlPanel layoutType={PanelType.TILED} />
+                            <TileLayout />
+                        </>
+                    )}
                 </div>
 
                 <div role="tabpanel" id="main-tab-panel-1" aria-labelledby="main-tab-1" hidden={activeTab !== 1}>
-                    <ControlPanel layoutType={PanelType.PLOT} />
-                    <InteractivePlotLayout />
+                    {visitedTabs.has(1) && (
+                        <>
+                            <ControlPanel layoutType={PanelType.PLOT} />
+                            <InteractivePlotLayout />
+                        </>
+                    )}
                 </div>
 
                 <div role="tabpanel" id="main-tab-panel-2" aria-labelledby="main-tab-2" hidden={activeTab !== 2}>
-                    <ControlPanel layoutType={PanelType.MAP} />
-                    <InteractiveMapLayout />
+                    {visitedTabs.has(2) && (
+                        <>
+                            <ControlPanel layoutType={PanelType.MAP} />
+                            <InteractiveMapLayout />
+                        </>
+                    )}
                 </div>
-
                 
             </div>
         </div>

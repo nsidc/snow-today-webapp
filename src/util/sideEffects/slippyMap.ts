@@ -97,6 +97,17 @@ export const useSlippyMapInit = (
       ]),
     });
 
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+          initialOpenLayersMap.updateSize();
+        }
+      }
+    });
+    if (slippyMapHtmlElement.current) {
+      resizeObserver.observe(slippyMapHtmlElement.current);
+    }
+
     initialOpenLayersMap.on('click', clickHandler);
     sharedView.on('change:resolution', () => {
       swePointsLayer(slippyMapUid).changed();
@@ -136,6 +147,11 @@ export const useSlippyMapInit = (
     setOpenLayersMap(initialOpenLayersMap);
     setFeatureInfoOverlay(featureInfoOverlay);
     setSelectInteraction(initialSelectInteraction);
+
+    return () => {
+      resizeObserver.disconnect();
+      initialOpenLayersMap.setTarget(undefined);
+    }
 
   /* eslint-disable react-hooks/exhaustive-deps */
   }, [])
