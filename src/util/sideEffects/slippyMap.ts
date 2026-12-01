@@ -8,7 +8,6 @@ import Overlay from 'ol/Overlay';
 import View from 'ol/View'
 import BaseLayer from 'ol/layer/Base';
 import {
-  // FullScreen,
   ScaleLine,
   defaults as defaultControls
 } from 'ol/control';
@@ -92,7 +91,6 @@ export const useSlippyMapInit = (
       pixelRatio: 1,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       controls: defaultControls().extend([
-        // new FullScreen(),
         new ScaleLine(),
       ]),
     });

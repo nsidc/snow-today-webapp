@@ -73,8 +73,8 @@ const Tile: React.FC<ITileProps> = (props) => {
         mapTileIdentifier={tileIdentifier}
       />
     );
+    asofFor = 'for';
     if (selectedMapDate !== undefined) {
-      asofFor = 'for';
       dateStr = formatDateYMD(selectedMapDate, true);
     }
   } else {
@@ -90,7 +90,6 @@ const Tile: React.FC<ITileProps> = (props) => {
       >
         <div className='tile-title'>
           <h1><b>{selectedTileType === "map" ? selectedSatelliteVariable.longName : selectedSatelliteVariable.longNamePlot}</b></h1>
-          {/* <h2><b>{selectedRegion.longName}</b> as of <b>{selectedSatelliteVariable.lastDateWithData}</b></h2> */}
           <h2><b>{selectedRegion.longName}</b> {asofFor} <b>{dateStr}</b></h2>
           {selectedTileType === 'plot' && <h3>
             Climatology calculated over{' '}
