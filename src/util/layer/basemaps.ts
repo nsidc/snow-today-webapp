@@ -51,14 +51,6 @@ const basemapsInfo: IBasemapAttrs[] = [
     },
     visible: false,
   },
-  // {
-  //   title: 'USGS Topographic + Imagery',
-  //   sourceInfo: {
-  //     id: 'USGSImageryTopo',
-  //     fn: getUsgsBasemapSource,
-  //   },
-  //   visible: false,
-  // },
   {
     title: 'USGS Imagery',
     sourceInfo: {
