@@ -32,7 +32,7 @@ const InteractiveMapLayout: React.FC = () => {
       <div className={'TileLayout'}>
         <Tile
           key={`row${INTERACTIVE_MAP_ROW_ID}-col1`}
-          style={{maxWidth: `1600px`, width: `100%`}}
+          style={{maxWidth: `800px`, width: `100%`}}
           row={INTERACTIVE_MAP_ROW_ID}
           col={1} />
       </div>
