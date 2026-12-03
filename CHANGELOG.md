@@ -16,6 +16,7 @@
   images for comparison.
 * Removed the USGS Topographic + Imagery basemap, which has been
   retired from the USGS service.  USGS Imagery is now the default.
+  (Thanks to Brandon Craft for also contributing to this change)
 
 # v0.20.1 (2026-09-29)
 
