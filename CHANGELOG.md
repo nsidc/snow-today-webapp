@@ -1,4 +1,4 @@
-# Unreleased
+# v0.21.0 (2026-12-03)
 
 * Existing interface placed inside a new "Snow Report" tab
 * Add Interactive Plot tab, which will have data for multiple years

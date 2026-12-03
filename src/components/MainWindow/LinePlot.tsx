@@ -3,8 +3,8 @@ import {useAtomValue} from 'jotai';
 
 import colormap from 'colormap';
 import Highcharts from 'highcharts';
-import HighchartsAccessibility from 'highcharts/modules/accessibility';
-import HighchartsMore from 'highcharts/highcharts-more';
+import 'highcharts/highcharts-more';
+import 'highcharts/modules/accessibility';
 import HighchartsReact from 'highcharts-react-official';
 
 import '@src/style/LinePlot.css';
@@ -16,8 +16,8 @@ import {IGenericRegion} from '@src/types/query/regions';
 import {TileSubType} from '@src/types/layout';
 import {YearString} from '@src/types/misc';
 
-HighchartsAccessibility(Highcharts);
-HighchartsMore(Highcharts);
+// HighchartsAccessibility(Highcharts);
+// HighchartsMore(Highcharts);
 
 
 interface ILinePlotProps {
@@ -303,7 +303,7 @@ const LinePlot: React.FC<ILinePlotProps> = (props) => {
         highcharts={Highcharts}
         ref={chartRef}
         options={chartOptions}
-        containerProps={{ className: 'lineplot-container' }}
+        containerProps={{ className: 'lineplot-container highcharts-light' }}
       />
     </div>
   );
