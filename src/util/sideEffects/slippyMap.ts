@@ -8,7 +8,6 @@ import Overlay from 'ol/Overlay';
 import View from 'ol/View'
 import BaseLayer from 'ol/layer/Base';
 import {
-  FullScreen,
   ScaleLine,
   defaults as defaultControls
 } from 'ol/control';
@@ -34,6 +33,7 @@ import {basemapLayerGroup} from '@src/util/layer/basemaps';
 import {
   rasterLayer,
   changeRasterVariable,
+  changeRasterDate,
   notProcessedLayer,
   toggleNotProcessedLayer,
 } from '@src/util/layer/raster';
@@ -44,6 +44,7 @@ import {
 } from '@src/util/layer/swe';
 import {regionShapeLayer, showRegionShape} from '@src/util/layer/regionShape';
 import {showBasemapLayer} from '@src/util/layer/switch';
+import { ITileIdentifier, TileSubType } from '@src/types/layout';
 
 const sharedView = new View({
   projection: 'EPSG:3857',
@@ -58,6 +59,7 @@ const sharedView = new View({
 export const useSlippyMapInit = (
   slippyMapUid: string,
   slippyMapHtmlElement: RefObject<HTMLDivElement>,
+  mapSubType: TileSubType,
   overlayElement: RefObject<HTMLDivElement>,
   clickHandler: (event: MapBrowserEvent<MouseEvent>) => void,
   selectHandler: (event: SelectEvent) => void,
@@ -70,24 +72,39 @@ export const useSlippyMapInit = (
       element: overlayElement.current!,
     });
 
+    const layers = [
+      basemapLayerGroup(slippyMapUid),
+      rasterLayer(slippyMapUid),
+      notProcessedLayer(slippyMapUid),
+      regionShapeLayer(slippyMapUid),
+    ]
+
+    if (mapSubType === 'tile') {
+      layers.push(swePointsLayer(slippyMapUid));
+    }
+
     const initialOpenLayersMap = new OpenLayersMap({
       target: slippyMapHtmlElement.current || undefined,
-      layers: [
-        basemapLayerGroup(slippyMapUid),
-        rasterLayer(slippyMapUid),
-        notProcessedLayer(slippyMapUid),
-        regionShapeLayer(slippyMapUid),
-        swePointsLayer(slippyMapUid),
-      ],
+      layers: layers,
       overlays: [featureInfoOverlay],
       view: sharedView,
       pixelRatio: 1,
       // eslint-disable-next-line @typescript-eslint/no-unsafe-call
       controls: defaultControls().extend([
-        new FullScreen(),
         new ScaleLine(),
       ]),
     });
+
+    const resizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.contentRect.width > 0 && entry.contentRect.height > 0) {
+          initialOpenLayersMap.updateSize();
+        }
+      }
+    });
+    if (slippyMapHtmlElement.current) {
+      resizeObserver.observe(slippyMapHtmlElement.current);
+    }
 
     initialOpenLayersMap.on('click', clickHandler);
     sharedView.on('change:resolution', () => {
@@ -128,6 +145,11 @@ export const useSlippyMapInit = (
     setOpenLayersMap(initialOpenLayersMap);
     setFeatureInfoOverlay(featureInfoOverlay);
     setSelectInteraction(initialSelectInteraction);
+
+    return () => {
+      resizeObserver.disconnect();
+      initialOpenLayersMap.setTarget(undefined);
+    }
 
   /* eslint-disable react-hooks/exhaustive-deps */
   }, [])
@@ -227,6 +249,8 @@ export const useSelectedRegionShape = (
 
 export const useSelectedRasterVariable = (
   slippyMapUid: string,
+  mapTileIdentifier: ITileIdentifier,
+  mapSubType: TileSubType,
   selectedSatelliteVariableObject: IRichSuperRegionVariable,
   openLayersMap: OptionalOpenLayersMap,
 ): void => {
@@ -235,8 +259,23 @@ export const useSelectedRasterVariable = (
       return;
     }
 
-    changeRasterVariable(slippyMapUid, selectedSatelliteVariableObject, openLayersMap);
+    changeRasterVariable(slippyMapUid, mapTileIdentifier, mapSubType, selectedSatelliteVariableObject, openLayersMap);
   }, [slippyMapUid, selectedSatelliteVariableObject, openLayersMap]);
+}
+
+export const useSelectedRasterDate = (
+  slippyMapUid: string,
+  mapTileIdentifier: ITileIdentifier,
+  selectedMapDate: Date | undefined,
+  openLayersMap: OptionalOpenLayersMap,
+): void => {
+  useEffect(() => {
+    if (openLayersMap === undefined) {
+      return;
+    }
+
+    void changeRasterDate(slippyMapUid, mapTileIdentifier, selectedMapDate, openLayersMap);
+  }, [slippyMapUid, selectedMapDate, openLayersMap]);
 }
 
 export const useRasterOpacity = (

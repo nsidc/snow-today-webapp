@@ -14,6 +14,8 @@ import {selectedRegionAtom} from '@src/state/client/derived/selectedRegion';
 import LoadingIcon from '@src/components/common/LoadingIcon';
 import LinePlot from './LinePlot';
 import SlippyMap from './SlippyMap';
+import { selectedMapDateAtomFamily } from '@src/state/client/selectedMapDate';
+import { formatDateYMD } from '@src/util/date';
 
 
 type ITileProps = ITileIdentifier & {style: React.CSSProperties};
@@ -26,6 +28,9 @@ const Tile: React.FC<ITileProps> = (props) => {
   const selectedSatelliteVariable = useAtomValue(
     selectedSatelliteVariableAtomFamily(tileIdentifier)
   );
+  const selectedMapDate = useAtomValue(
+    selectedMapDateAtomFamily(tileIdentifier),
+  )
   const selectedTileType = useAtomValue(
     selectedTileTypeAtomFamily(tileIdentifier)
   );
@@ -46,6 +51,8 @@ const Tile: React.FC<ITileProps> = (props) => {
 
 
   let content: JSX.Element;
+  let asofFor = 'as of';
+  let dateStr = selectedSatelliteVariable.lastDateWithData;
   if (selectedTileType === 'plot') {
     content = (
       <LinePlot
@@ -59,8 +66,17 @@ const Tile: React.FC<ITileProps> = (props) => {
     content = (
       <SlippyMap
         selectedSatelliteVariableId={selectedSatelliteVariableId}
-        selectedSatelliteVariable={selectedSatelliteVariable} />
+        selectedSatelliteVariable={selectedSatelliteVariable}
+        selectedMapDate={selectedMapDate}
+        selectedRegion={selectedRegion}
+        mapSubType={selectedTileSubType}
+        mapTileIdentifier={tileIdentifier}
+      />
     );
+    asofFor = 'for';
+    if (selectedMapDate !== undefined) {
+      dateStr = formatDateYMD(selectedMapDate, true);
+    }
   } else {
     throw new Error('This can not happen!');
   }
@@ -74,13 +90,13 @@ const Tile: React.FC<ITileProps> = (props) => {
       >
         <div className='tile-title'>
           <h1><b>{selectedTileType === "map" ? selectedSatelliteVariable.longName : selectedSatelliteVariable.longNamePlot}</b></h1>
-          <h2><b>{selectedRegion.longName}</b> as of <b>{selectedSatelliteVariable.lastDateWithData}</b></h2>
-          <h3>
+          <h2><b>{selectedRegion.longName}</b> {asofFor} <b>{dateStr}</b></h2>
+          {selectedTileType === 'plot' && <h3>
             Climatology calculated over{' '}
             <b>{selectedSatelliteVariable.historicWaterYearRange[0]}</b>
             {' '}to{' '}
             <b>{selectedSatelliteVariable.historicWaterYearRange[1]}</b>
-          </h3>
+          </h3>}
         </div>
 
         <Suspense fallback={<LoadingIcon size={200} />}>

@@ -4,6 +4,7 @@ import {
   ISubRegionIndex,
   ISubRegionCollectionIndex,
   ISubRegionHierarchy,
+  ISuperRegionDates,
 } from '@src/types/query/regions';
 import {genericFetch, genericFetchAsync} from './generic';
 
@@ -11,6 +12,14 @@ import {genericFetch, genericFetchAsync} from './generic';
 export const fetchSuperRegionsIndex = () => (
   genericFetchAsync<ISuperRegionIndex>(regionsIndexUrl, 'index of all super-regions')
 );
+
+export const fetchSuperRegionCogDates = (superRegionId: string): Promise<ISuperRegionDates> => {
+  const fetchUrl = `${regionsUrl}/${superRegionId}_cogdates.json`;
+  return genericFetch<ISuperRegionDates>(
+    fetchUrl,
+    `cog dates for super-region ${superRegionId}`,
+  )
+};
 
 export const fetchSubRegionsIndex = (superRegionId: string): Promise<ISubRegionIndex> => {
   const fetchUrl = `${regionsUrl}/${superRegionId}.json`;

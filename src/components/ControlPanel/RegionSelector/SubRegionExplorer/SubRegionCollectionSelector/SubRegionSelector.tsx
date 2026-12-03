@@ -50,7 +50,7 @@ const SubRegionSelector: React.FC<ISubRegionSelector> = (props) => {
       return;
     }
     setSelectedRegionId(selectedSubRegionId);
-  }, [selectedSubRegionId]);
+  }, [selectedSubRegionId, props.parentRegionId, setSelectedRegionId]);
 
   const handleSelectedSubRegionId  = (e: React.ChangeEvent<HTMLSelectElement>) => {
     // The "undefined" selection will come through as an empty string:

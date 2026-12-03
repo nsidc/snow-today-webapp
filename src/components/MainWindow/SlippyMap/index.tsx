@@ -46,16 +46,23 @@ import {
   useSelectedFeature,
   useSelectedRegionShape,
   useSelectedRasterVariable,
+  useSelectedRasterDate,
   useSelectedSweVariable,
   useShowZeroOrMissingToggle,
 } from '@src/util/sideEffects/slippyMap';
 import SlippyMapLegend from './Legend';
 import SlippyMapTooltip from './Tooltip';
+import { ITileIdentifier, TileSubType } from '@src/types/layout';
+import { IGenericRegion } from '@src/types/query/regions';
 
 
 interface ISlippyMapProps {
   selectedSatelliteVariableId: string;
   selectedSatelliteVariable: IRichSuperRegionVariable;
+  selectedMapDate: Date | undefined;
+  selectedRegion: IGenericRegion;
+  mapSubType: TileSubType;
+  mapTileIdentifier: ITileIdentifier;
 }
 
 
@@ -131,6 +138,7 @@ const SlippyMap: React.FC<ISlippyMapProps> = (props) => {
   useSlippyMapInit(
     slippyMapUid,
     slippyMapHtmlElement,
+    props.mapSubType,
     overlayElement,
     handleSlippyMapClick,
     handleFeatureSelect,
@@ -155,7 +163,15 @@ const SlippyMap: React.FC<ISlippyMapProps> = (props) => {
   );
   useSelectedRasterVariable(
     slippyMapUid,
+    props.mapTileIdentifier,
+    props.mapSubType,
     props.selectedSatelliteVariable,
+    openLayersMap,
+  );
+  useSelectedRasterDate(
+    slippyMapUid,
+    props.mapTileIdentifier,
+    props.selectedMapDate,
     openLayersMap,
   );
   useRasterOpacity(
@@ -219,6 +235,7 @@ const SlippyMap: React.FC<ISlippyMapProps> = (props) => {
 
       <SlippyMapLegend
         selectedSatelliteVariable={props.selectedSatelliteVariable}
+        mapSubType={props.mapSubType}
       />
     </>
   );

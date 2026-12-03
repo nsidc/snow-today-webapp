@@ -4,10 +4,17 @@ import GeoTIFF from 'ol/source/GeoTIFF';
 
 import _memoize from 'lodash/memoize';
 
-import {sspDataUrl} from '@src/constants/dataServer';
+import {historicSspDataUrl, sspDataUrl} from '@src/constants/dataServer';
 import {colorStyleFromVariableObject, IStyleVariables} from '@src/util/colormap';
 import {IRichSuperRegionVariable} from '@src/types/query/variables';
+import { ITileIdentifier, TileSubType } from '@src/types/layout';
 
+import { getDefaultStore } from 'jotai';
+import { selectedMapDateAtomFamily } from '@src/state/client/selectedMapDate';
+import { formatDateYMD } from '../date';
+import { selectedSatelliteVariableAtomFamily } from '@src/state/client/derived/selectedSatelliteVariable';
+
+const store = getDefaultStore();
 
 const geoTiffSourceDefaults = {
   // DO NOT smooth edges of pixels:
@@ -20,9 +27,14 @@ const styleVariables: IStyleVariables = {
 }
 
 
-const sourceFromVariableObject = (varObj: IRichSuperRegionVariable): GeoTIFF => {
+const sourceFromVariableObject = (varObj: IRichSuperRegionVariable, currentDate?: Date): GeoTIFF => {
   const cogPath = varObj.geotiffRelativePath;
-  const url = `${sspDataUrl}/${cogPath}`;
+  let url = `${sspDataUrl}/${cogPath}`;
+  if (varObj.historicDataValueRange && currentDate) {
+    const dateStr = formatDateYMD(currentDate);
+    url = `${historicSspDataUrl}/${dateStr}/${cogPath}`;
+  }
+
   return new GeoTIFF({
     ...geoTiffSourceDefaults,
     sources: [
@@ -64,8 +76,8 @@ export const toggleNotProcessedLayer = (
 ): void => {
   const layer = notProcessedLayer(mapId);
 
-  const newSource = sourceFromVariableObject(notProcessedVariableObject);
-  const newColorStyle = colorStyleFromVariableObject(notProcessedVariableObject);
+  const newSource = sourceFromVariableObject(notProcessedVariableObject, undefined);
+  const newColorStyle = colorStyleFromVariableObject(notProcessedVariableObject, false);
 
   layer.setVisible(notProcessedLayerEnabled);
   layer.setSource(newSource);
@@ -91,14 +103,46 @@ export const rasterLayer = _memoize((mapId: string): TileLayer => (
 
 export const changeRasterVariable = (
   mapId: string,
+  mapTileIdentifier: ITileIdentifier,
+  mapSubType: TileSubType,
   rasterVariableObject: IRichSuperRegionVariable,
   openLayersMap: PluggableMap,
 ): void => {
   const layer = rasterLayer(mapId);
-
-  const newSource = sourceFromVariableObject(rasterVariableObject);
-  const newColorStyle = colorStyleFromVariableObject(rasterVariableObject);
+  const currentDate = store.get(selectedMapDateAtomFamily(mapTileIdentifier));
+  const newSource = sourceFromVariableObject(rasterVariableObject, currentDate);
+  const newColorStyle = colorStyleFromVariableObject(rasterVariableObject, mapSubType === 'interactive');
 
   layer.setSource(newSource);
   layer.setStyle({color: newColorStyle});
+}
+
+
+export const changeRasterDate = async (
+  mapId: string,
+  mapTileIdentifier: ITileIdentifier,
+  newDate: Date | undefined,
+  openLayersMap: PluggableMap,
+): Promise<void> => {
+  try {
+    const layer = rasterLayer(mapId);
+    const currentVariable = await store.get(selectedSatelliteVariableAtomFamily(mapTileIdentifier));
+
+    if (currentVariable === undefined) {
+      return;
+    }
+
+    const newSource = sourceFromVariableObject(currentVariable, newDate);
+    layer.setSource(newSource);
+  } catch (error: unknown) {
+    if (error instanceof DOMException && error.name === 'AbortError') {
+      return;
+    }
+
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(
+      `[changeRasterDate] could not update raster for ${mapTileIdentifier.row}, ${mapTileIdentifier.col} (${formatDateYMD(newDate, true)}): ${message}`,
+      error,
+    );
+  }
 }

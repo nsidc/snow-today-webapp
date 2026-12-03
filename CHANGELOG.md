@@ -1,8 +1,22 @@
-# Unreleased
+# v0.21.0 (2026-12-03)
 
-* Removed the _USGS Topographic + Imagery_ basemap: USGS retired the
-  `USGSImageryTopo` service, so it only returned 404 tiles.  The default
-  basemap is now _USGS Imagery_.
+* Existing interface placed inside a new "Snow Report" tab
+* Add Interactive Plot tab, which will have data for multiple years
+  that can be turned on/off.  Variable selection is independent
+  of the choices made in the Snow Report tab
+* Add Interactive Map tab, which allows the user to see the maps for
+  historical data; user can choose the date and the variable to view
+  for the selected region.
+* Removed sensor/platform from the Variable dropdown and the legend at
+  the bottom of the page. This information will still be available
+  in the documentation.
+* The ability to see SWE stations with missing/zero values is turned
+  off by default
+* Add Interactive Map tab, allowing the user to access historic COG
+  images for comparison.
+* Removed the USGS Topographic + Imagery basemap, which has been
+  retired from the USGS service.  USGS Imagery is now the default.
+  (Thanks to Brandon Craft for his contribution)
 
 # v0.20.1 (2026-09-29)
 
