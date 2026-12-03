@@ -16,9 +16,6 @@ import {IGenericRegion} from '@src/types/query/regions';
 import {TileSubType} from '@src/types/layout';
 import {YearString} from '@src/types/misc';
 
-// HighchartsAccessibility(Highcharts);
-// HighchartsMore(Highcharts);
-
 
 interface ILinePlotProps {
   selectedSatelliteVariableId: string;
