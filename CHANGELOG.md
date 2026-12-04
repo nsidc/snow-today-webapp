@@ -1,3 +1,7 @@
+# v0.22.0 (2026-12-04)
+
+* Changed z-index of raster layer to be behind not processed layer
+
 # v0.21.0 (2026-12-03)
 
 * Existing interface placed inside a new "Snow Report" tab

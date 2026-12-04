@@ -90,7 +90,7 @@ export const rasterLayer = _memoize((mapId: string): TileLayer => (
   new TileLayer({
     source: undefined,
     visible: true,
-    zIndex: 99,
+    zIndex: 97,
     // WebGL tiles don't support `setStyle`, so you have to use variables like so
     style: {
       color: ['var', 'color'],
