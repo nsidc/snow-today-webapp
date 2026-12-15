@@ -1,3 +1,7 @@
+# v0.22.1 (2026-12-15)
+
+* Removed sensor and platform from data source - only algorithm displayed now
+
 # v0.22.0 (2026-12-04)
 
 * Changed z-index of raster layer to be behind not processed layer
