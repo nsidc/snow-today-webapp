@@ -106,7 +106,7 @@ const Tile: React.FC<ITileProps> = (props) => {
         <div className='tile-citation'>
           {CITATION}
           <br/>
-          {`Data source: ${selectedSatelliteVariable.sensor}/${selectedSatelliteVariable.platform}/${selectedSatelliteVariable.algorithm}`}
+          {`Data source: ${selectedSatelliteVariable.algorithm}`}
         </div>
       </ErrorBoundary>
     </div>
