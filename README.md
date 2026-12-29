@@ -46,6 +46,18 @@ Deploy latest version from UNPKG (replace `snow-today-webapp` in URLs with
 <script src="https://unpkg.com/@nsidc/snow-today-webapp"></script>
 ```
 
+To use a different data server without rebuilding the bundle, set
+`data-api-url` on the container before loading the script:
+
+```html
+<div id="snow-today-webapp-appcontainer"
+     data-api-url="https://integration.nsidc.org/api/snow-today/"></div>
+```
+
+The base URL can also be a path on the same origin, such as `/api/snow-today`.
+A trailing slash is optional. A missing or blank value keeps the default
+production server, or the same host on its default port when serving the app
+on port 8080.
 
 ## Troubleshooting
 
