@@ -46,7 +46,11 @@ const Tile: React.FC<ITileProps> = (props) => {
     || selectedSatelliteVariableId === undefined
     || selectedSatelliteVariable === undefined
   ) {
-    return (<LoadingIcon size={200} />);
+    return (
+      <div className={'Tile snow-today-card'} style={props.style}>
+        <LoadingIcon size={200} />
+      </div>
+    );
   }
 
 

@@ -10,6 +10,10 @@
   flex-direction: column;
 }
 
+.Tile > .loading-spinner {
+  margin: auto;
+}
+
 .tile-title h1, .tile-title h2, .tile-title h3 {
   text-align: center;
   line-height: 1em;
